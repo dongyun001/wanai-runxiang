@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "宛艾润乡",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "goods-card": "/components/goods-card/index"
+  }
+}

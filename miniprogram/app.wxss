@@ -1,0 +1,185 @@
+page {
+  --primary: #4A7C59;
+  --primary-weak: #E8F0EA;
+  --accent: #C8A45D;
+  --text: #2B2F2B;
+  --muted: #8A8F8A;
+  --bg: #F7F8F5;
+  --card: #FFFFFF;
+  --line: #ECEFEA;
+  --radius: 24rpx;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(43, 47, 43, 0.04);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.price {
+  color: #C0563B;
+  font-weight: 600;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 32rpx 4rpx 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: var(--primary-weak);
+  color: var(--primary);
+  font-size: 22rpx;
+  margin-right: 12rpx;
+}
+
+.tag-accent {
+  background: #F6EEDC;
+  color: #9A7534;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-ghost {
+  background: var(--primary-weak);
+  color: var(--primary);
+}
+
+.btn::after {
+  border: none;
+}
+
+/* 列表页顶部筛选 */
+.chips {
+  display: flex;
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.chip {
+  display: inline-block;
+  padding: 12rpx 26rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 26rpx;
+  border: 1rpx solid var(--line);
+}
+
+.chip.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+/* 三态 */
+.state {
+  padding: 120rpx 40rpx;
+  text-align: center;
+  color: var(--muted);
+  font-size: 26rpx;
+}
+
+.state-title {
+  font-size: 30rpx;
+  color: var(--text);
+  margin-bottom: 12rpx;
+}
+
+.state-retry {
+  display: inline-block;
+  margin-top: 28rpx;
+  padding: 14rpx 44rpx;
+  border-radius: 999rpx;
+  background: var(--primary-weak);
+  color: var(--primary);
+  font-size: 26rpx;
+}
+
+/* 占位页 */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-card {
+  width: 100%;
+  padding: 80rpx 40rpx;
+  background: #FFFFFF;
+  border-radius: var(--radius);
+  text-align: center;
+  border: 2rpx dashed #DCE3DB;
+}
+
+.placeholder-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.placeholder-desc {
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+/* 演示标识 */
+.demo-tag {
+  margin: 40rpx 0 20rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #B0B5B0;
+  letter-spacing: 1rpx;
+}

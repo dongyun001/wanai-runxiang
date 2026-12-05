@@ -1,0 +1,34 @@
+<view class="page mine">
+  <view class="profile">
+    <view class="avatar">艾</view>
+    <view class="profile-body">
+      <view class="nickname">演示用户</view>
+      <view class="role-row">
+        <text class="tag">{{roleText}}</text>
+        <text class="muted">身份可在演示控制台切换</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card menu">
+    <view
+      class="menu-item"
+      wx:for="{{entries}}"
+      wx:key="path"
+      data-path="{{item.path}}"
+      bindtap="onTapEntry"
+    >
+      <text>{{item.name}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card tip">
+    <view class="tip-title">当前为演示环境</view>
+    <view class="muted">页面展示的订单、预约、评价均为模拟数据，仅用于产品原型展示。</view>
+  </view>
+
+  <view class="version" bindlongpress="onVersionLongPress">
+    宛艾润乡 v{{version}} · 长按进入演示控制台
+  </view>
+</view>

@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="chips">
+    <view
+      class="chip {{activeType === item ? 'active' : ''}}"
+      wx:for="{{types}}"
+      wx:key="*this"
+      data-type="{{item}}"
+      bindtap="onTapType"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">正在加载附近工坊…</view>
+
+  <view class="state" wx:elif="{{error}}">
+    <view class="state-title">加载失败</view>
+    <view>{{error}}</view>
+    <view class="state-retry" bindtap="load">重新加载</view>
+  </view>
+
+  <view class="state" wx:elif="{{!list.length}}">
+    <view class="state-title">附近还没有收录的工坊</view>
+    <view>换个类型看看</view>
+  </view>
+
+  <block wx:else>
+    <view
+      class="card merchant"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onTapMerchant"
+    >
+      <view class="merchant-cover">
+        <text class="merchant-cover-char">{{item.initial}}</text>
+      </view>
+      <view class="merchant-body">
+        <view class="merchant-head">
+          <view class="merchant-name">{{item.name}}</view>
+          <text class="tag {{item.isPartner ? '' : 'tag-accent'}}">{{item.partnerText}}</text>
+        </view>
+        <view class="merchant-meta">{{item.type}} · {{item.distanceText}} · {{item.ratingText}} 分（{{item.reviewCount}} 条）</view>
+        <view class="merchant-addr">{{item.address}}</view>
+        <view class="merchant-price">{{item.priceRange}} · {{item.businessHours}}</view>
+      </view>
+    </view>
+
+    <view class="demo-tag">信息来自公开渠道整理，出行前请电话确认</view>
+  </block>
+</view>

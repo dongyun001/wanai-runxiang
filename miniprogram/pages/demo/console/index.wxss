@@ -1,0 +1,73 @@
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  padding: 8rpx 0;
+}
+
+.k {
+  color: #8a8f8a;
+}
+
+.role-row {
+  display: flex;
+}
+
+.role {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 16rpx;
+  background: #f5f7f4;
+  margin-right: 16rpx;
+  font-size: 26rpx;
+  border: 1rpx solid transparent;
+}
+
+.role:last-child {
+  margin-right: 0;
+}
+
+.role.active {
+  background: #e8f0ea;
+  border-color: #4a7c59;
+  color: #4a7c59;
+  font-weight: 600;
+}
+
+.role-tip {
+  margin-top: 14rpx;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cell {
+  width: 33.33%;
+  padding: 14rpx 0;
+  text-align: center;
+}
+
+.num {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #4a7c59;
+}
+
+.label {
+  font-size: 22rpx;
+  color: #8a8f8a;
+}
+
+.btn {
+  margin-top: 20rpx;
+}

@@ -1,0 +1,59 @@
+.merchant {
+  display: flex;
+  padding: 20rpx;
+}
+
+.merchant-cover {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #e8f0ea 0%, #d7e4da 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.merchant-cover-char {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #a9c2b0;
+}
+
+.merchant-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.merchant-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.merchant-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.merchant-meta {
+  font-size: 22rpx;
+  color: #8a8f8a;
+  margin-top: 10rpx;
+}
+
+.merchant-addr {
+  font-size: 22rpx;
+  color: #5c625c;
+  margin-top: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.merchant-price {
+  font-size: 22rpx;
+  color: #9a7534;
+  margin-top: 8rpx;
+}

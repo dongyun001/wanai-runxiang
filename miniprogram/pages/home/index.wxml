@@ -1,0 +1,102 @@
+<view class="page home">
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearchTap">搜索商品、文章、工坊</view>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">正在加载演示数据…</view>
+
+  <view class="state" wx:elif="{{error}}">
+    <view class="state-title">加载失败</view>
+    <view>{{error}}</view>
+    <view class="state-retry" bindtap="load">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <swiper
+      class="banner"
+      indicator-dots
+      autoplay
+      circular
+      interval="4000"
+      indicator-active-color="#ffffff"
+    >
+      <swiper-item wx:for="{{home.banners}}" wx:key="id">
+        <view
+          class="banner-item"
+          style="background: {{item.bg}}"
+          bindtap="onTapEntry"
+          data-path="{{item.path}}"
+        >
+          <view class="banner-title">{{item.title}}</view>
+          <view class="banner-subtitle">{{item.subtitle}}</view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <view class="entry-grid">
+      <view
+        class="entry"
+        wx:for="{{home.entries}}"
+        wx:key="id"
+        bindtap="onTapEntry"
+        data-path="{{item.path}}"
+      >
+        <view class="entry-icon">{{item.icon}}</view>
+        <view class="entry-name">{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="card season" bindtap="onTapSeason">
+      <view class="season-head">
+        <text class="season-term">{{home.season.term}}</text>
+        <text class="muted">当季养生 ›</text>
+      </view>
+      <view class="season-tip">{{home.season.tip}}</view>
+    </view>
+
+    <view class="stats">
+      <view class="stat">
+        <text class="stat-num">{{home.stats.orders}}</text>
+        <text class="stat-label">助农订单</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{home.stats.farmers}}</text>
+        <text class="stat-label">合作农户</text>
+      </view>
+      <view class="stat">
+        <text class="stat-num">{{home.stats.shares}}</text>
+        <text class="stat-label">故事被分享</text>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">明星产品</text>
+      <text class="section-more" bindtap="goMall">全部 ›</text>
+    </view>
+    <view class="goods-grid">
+      <goods-card
+        wx:for="{{home.goods}}"
+        wx:key="id"
+        goods="{{item}}"
+        bind:select="onTapGoods"
+      />
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">艾草学堂</text>
+      <text class="section-more" bindtap="onTapEntry" data-path="/pages/article/list/index">更多 ›</text>
+    </view>
+    <view
+      class="card article"
+      wx:for="{{home.articles}}"
+      wx:key="id"
+      bindtap="onTapArticle"
+      data-id="{{item.id}}"
+    >
+      <view class="article-title">{{item.title}}</view>
+      <view class="article-summary">{{item.summary}}</view>
+    </view>
+
+    <view class="demo-tag" wx:if="{{demo}}">演示数据 · 仅用于产品原型展示</view>
+  </block>
+</view>

@@ -1,0 +1,101 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/goods/list/index",
+    "pages/goods/detail/index",
+    "pages/article/list/index",
+    "pages/article/detail/index",
+    "pages/quiz/intro/index",
+    "pages/quiz/run/index",
+    "pages/quiz/result/index",
+    "pages/order/confirm/index",
+    "pages/order/result/index",
+    "pages/order/list/index",
+    "pages/order/detail/index",
+    "pages/trace/index",
+    "pages/booking/list/index",
+    "pages/booking/detail/index",
+    "pages/review/list/index",
+    "pages/review/create/index",
+    "pages/farmer/detail/index",
+    "pages/mine/index",
+    "pages/mine/login/index",
+    "pages/mine/address/index",
+    "pages/mine/faq/index",
+    "pages/mine/about/index",
+    "pages/demo/console/index",
+    "pages/diy/index",
+    "pages/merchant/list/index"
+  ],
+  "subpackages": [
+    {
+      "root": "packageAI",
+      "name": "ai",
+      "pages": [
+        "pages/usage/index",
+        "pages/match/index",
+        "pages/plan/index"
+      ]
+    },
+    {
+      "root": "packageDIY",
+      "name": "diy",
+      "pages": [
+        "pages/designer/index",
+        "pages/preview/index",
+        "pages/inspiration/list/index",
+        "pages/inspiration/detail/index"
+      ]
+    },
+    {
+      "root": "packageMerchant",
+      "name": "merchant",
+      "pages": [
+        "pages/detail/index",
+        "pages/booking/index",
+        "pages/booking/success/index",
+        "pages/verify/index",
+        "pages/workbench/index",
+        "pages/goods-submit/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#4A7C59",
+    "navigationBarTitleText": "宛艾润乡",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F7F8F5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8A8F8A",
+    "selectedColor": "#4A7C59",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/goods/list/index",
+        "text": "商城"
+      },
+      {
+        "pagePath": "pages/diy/index",
+        "text": "定制"
+      },
+      {
+        "pagePath": "pages/merchant/list/index",
+        "text": "线下"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

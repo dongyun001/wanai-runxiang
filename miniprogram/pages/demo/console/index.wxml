@@ -1,0 +1,41 @@
+<view class="page console">
+  <view class="card">
+    <view class="card-title">当前环境</view>
+    <view class="kv"><text class="k">数据源</text><text>{{mode === 'mock' ? '本地 Mock' : '云开发'}}</text></view>
+    <view class="kv"><text class="k">版本</text><text>v{{version}}</text></view>
+    <view class="kv"><text class="k">提示</text><text class="muted">答辩前点一次重置，状态最稳</text></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">切换演示身份</view>
+    <view class="role-row">
+      <view
+        class="role {{role === item.id ? 'active' : ''}}"
+        wx:for="{{roles}}"
+        wx:key="id"
+        data-role="{{item.id}}"
+        bindtap="onSwitchRole"
+      >
+        {{item.name}}
+      </view>
+    </view>
+    <view class="muted role-tip">顾客看前台，农户看工作台，商家看核销。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">演示数据概览</view>
+    <view class="grid">
+      <view class="cell"><text class="num">{{dashboard.orders}}</text><text class="label">订单</text></view>
+      <view class="cell"><text class="num">{{dashboard.bookings}}</text><text class="label">预约</text></view>
+      <view class="cell"><text class="num">{{dashboard.verified}}</text><text class="label">已核销</text></view>
+      <view class="cell"><text class="num">{{dashboard.reviews}}</text><text class="label">评价</text></view>
+      <view class="cell"><text class="num">{{dashboard.shares}}</text><text class="label">分享</text></view>
+      <view class="cell"><text class="num">{{dashboard.farmers}}</text><text class="label">农户</text></view>
+    </view>
+  </view>
+
+  <view class="btn btn-primary" bindtap="onReset">一键重置演示数据</view>
+  <view class="btn btn-ghost" bindtap="goHome">回首页</view>
+
+  <view class="demo-tag">演示控制台 · 仅开发与彩排使用</view>
+</view>

@@ -1,0 +1,15 @@
+<view class="goods-card" bindtap="onTap">
+  <view class="cover" wx:if="{{!goods.cover}}">
+    <text class="cover-char">{{goods.initial}}</text>
+  </view>
+  <image class="cover" wx:else src="{{goods.cover}}" mode="aspectFill" lazy-load />
+
+  <view class="body">
+    <view class="title">{{goods.title}}</view>
+    <view class="subtitle">{{goods.subtitle}}</view>
+    <view class="meta">
+      <text class="price">¥{{goods.priceText}}</text>
+      <text class="sales">已售 {{goods.sales}}</text>
+    </view>
+  </view>
+</view>

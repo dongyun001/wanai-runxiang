@@ -1,0 +1,10 @@
+.goods-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.goods-grid goods-card {
+  width: 48%;
+  margin-bottom: 20rpx;
+}

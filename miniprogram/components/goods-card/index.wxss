@@ -1,0 +1,65 @@
+.goods-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(43, 47, 43, 0.05);
+}
+
+.cover {
+  width: 100%;
+  height: 280rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8f0ea 0%, #d7e4da 100%);
+}
+
+image.cover {
+  display: block;
+}
+
+.cover-char {
+  font-size: 90rpx;
+  font-weight: 700;
+  color: #a9c2b0;
+}
+
+.body {
+  padding: 18rpx 20rpx 22rpx;
+}
+
+.title {
+  font-size: 28rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-size: 22rpx;
+  color: #8a8f8a;
+  margin-top: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.price {
+  color: #c0563b;
+  font-weight: 700;
+  font-size: 30rpx;
+}
+
+.sales {
+  font-size: 20rpx;
+  color: #b0b5b0;
+}

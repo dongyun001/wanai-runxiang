@@ -1,0 +1,108 @@
+<view class="page detail" wx:if="{{goods}}">
+  <view class="hero">
+    <image wx:if="{{goods.cover}}" class="hero-img" src="{{goods.cover}}" mode="aspectFill" />
+    <view wx:else class="hero-placeholder">{{goods.initial}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">{{goods.title}}</view>
+    <view class="subtitle">{{goods.subtitle}}</view>
+    <view class="price-row">
+      <text class="price">¥{{goods.priceText}}</text>
+      <text class="origin" wx:if="{{goods.originPriceText}}">¥{{goods.originPriceText}}</text>
+      <text class="sales">已售 {{goods.sales}}</text>
+    </view>
+    <view class="tags">
+      <text class="tag" wx:for="{{goods.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card sku-card">
+    <view class="block-title">选择规格</view>
+    <view class="sku-list">
+      <view
+        class="sku {{skuIndex === index ? 'active' : ''}}"
+        wx:for="{{goods.skus}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="onSelectSku"
+      >
+        <text>{{item.name}}</text>
+        <text class="sku-price">¥{{item.price}}</text>
+      </view>
+    </view>
+    <view class="qty-row">
+      <text>数量</text>
+      <view class="qty">
+        <view class="qty-btn" bindtap="onQtyMinus">−</view>
+        <text class="qty-num">{{qty}}</text>
+        <view class="qty-btn" bindtap="onQtyPlus">＋</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card trace-card" bindtap="onTapTrace">
+    <view class="trace-head">
+      <text class="block-title">一物一码 · 来源可查</text>
+      <text class="muted">查看溯源 ›</text>
+    </view>
+    <view class="trace-body" wx:if="{{goods.trace}}">
+      批次 {{goods.trace.batchId}} · {{goods.trace.place}} · 已被查询 {{goods.trace.queryCount}} 次
+    </view>
+    <view class="trace-body muted" wx:else>该商品暂未绑定批次</view>
+  </view>
+
+  <view class="card">
+    <view class="block-title">产品信息</view>
+    <view class="info-row"><text class="info-label">成分</text><text>{{goods.ingredients}}</text></view>
+    <view class="info-row"><text class="info-label">用法</text><text>{{goods.usage}}</text></view>
+    <view class="info-row taboo"><text class="info-label">禁忌</text><text>{{goods.taboo}}</text></view>
+    <view class="info-row"><text class="info-label">储存</text><text>{{goods.storage}}</text></view>
+  </view>
+
+  <view class="card desc-card">
+    <view class="block-title">商品故事</view>
+    <view class="desc">{{goods.desc}}</view>
+  </view>
+
+  <view class="card farmer-card" wx:if="{{goods.farmer}}" bindtap="onTapFarmer">
+    <view class="farmer-head">
+      <text class="block-title">种这株艾草的人</text>
+      <text class="muted">看故事 ›</text>
+    </view>
+    <view class="farmer-name">{{goods.farmer.name}} · {{goods.farmer.village}} · 种植 {{goods.farmer.years}} 年</view>
+    <view class="farmer-story">{{goods.farmer.story}}</view>
+  </view>
+
+  <view class="card" wx:if="{{goods.merchants.length}}">
+    <view class="block-title">能体验同类手艺的附近工坊</view>
+    <view
+      class="merchant-row"
+      wx:for="{{goods.merchants}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onTapMerchant"
+    >
+      <view>
+        <view class="merchant-name">{{item.name}}</view>
+        <view class="muted">{{item.type}} · {{item.distanceText}} · {{item.ratingText}} 分</view>
+      </view>
+      <text class="tag {{item.isPartner ? '' : 'tag-accent'}}">{{item.partnerText}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bar-item" bindtap="onService">客服</view>
+    <view class="bar-item" bindtap="onCart">购物车</view>
+    <view class="bar-btn ghost" bindtap="onCart">加入购物车</view>
+    <view class="bar-btn primary" bindtap="onBuy">立即购买</view>
+  </view>
+</view>
+
+<view class="state" wx:elif="{{loading}}">正在加载商品…</view>
+
+<view class="state" wx:else>
+  <view class="state-title">加载失败</view>
+  <view>{{error}}</view>
+  <view class="state-retry" bindtap="load">重新加载</view>
+</view>
